@@ -8,8 +8,8 @@
     "url": "git://github.com/IonicaBizau/github-portfolio.git"
   },
   "dependencies": {
-    "johnnys-node-static": "*",
-    "showdown": "*"
+    "node-static": "^0.7.11",
+    "showdown": "^2.1.0"
   },
   "author": "Ionică Bizău <bizauionica@gmail.com> (https://ionicabizau.net)",
   "license": "MIT",

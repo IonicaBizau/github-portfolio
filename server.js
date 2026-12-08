@@ -1,21 +1,22 @@
 var http = require("http");
 var Url = require("url");
-var JohnnysStatic = require("johnnys-node-static");
+var NodeStatic = require("node-static");
 var qs = require("querystring");
 
-JohnnysStatic.setStaticServer({root: "./public"});
-JohnnysStatic.setRoutes({
+var staticServer = new NodeStatic.Server("./public");
+var routes = {
         "/":       { "url": "/html/index.html" },
-});
+};
 var Showdown = require('showdown');
-var converter = new Showdown.converter();
+var converter = new Showdown.Converter();
 
 
 http.createServer(function (req, res) {
      // safe serve
-    if (JohnnysStatic.exists(req, res)) {
+    var route = routes[Url.parse(req.url).pathname];
+    if (route) {
         // serve file
-        JohnnysStatic.serve(req, res, function (err) {
+        staticServer.serveFile(route.url, 200, {}, req, res).on("error", function (err) {
             // not found error
             if (err.code === "ENOENT") {
                 res.end("404 - Not found.");
@@ -40,10 +41,11 @@ http.createServer(function (req, res) {
             var html = converter.makeHtml(formData.markdown);
             res.end(html);
         });
+        return;
     }
 
     // serve file
-    JohnnysStatic.serveAll(req, res, function(err, result) {
+    staticServer.serve(req, res, function(err, result) {
         // check for error
         if (err) {
             res.writeHead(err.status, err.headers);
