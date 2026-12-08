@@ -18,11 +18,6 @@ npm install --save github-portfolio
 yarn add github-portfolio
 ```
 
-## :memo: Documentation
-
-### `sendResponse()`
-Send response to the client
-
 ## :question: Get Help
 
 There are a few ways to get help:
